@@ -6,6 +6,12 @@ public abstract class Food implements Discountable {
 	protected double price;
 	protected boolean isVegetarian;
 
+	protected Food(int amount, double price, boolean isVegetarian) {
+		this.amount = amount;
+		this.price = price;
+		this.isVegetarian = isVegetarian;
+	}
+
 	public int getAmount() {
 		return amount;
 	}
@@ -30,15 +36,11 @@ public abstract class Food implements Discountable {
 		isVegetarian = vegetarian;
 	}
 
-	public Food(int amount, double price, boolean isVegetarian) {
-		this.amount = amount;
-		this.price = price;
-		this.isVegetarian = isVegetarian;
-	}
+
 
 	@Override
-	public double getDiscount() {
-		return 0;
+	public Double getDiscount() {
+		return (double) 0.0;
 	}
 }
 

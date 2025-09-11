@@ -14,21 +14,10 @@ public class Main {
 
 		Food[] food = {meat, appleRed, appleGreen};
 
+		ShoppingCart shoppingCart = new ShoppingCart(food);
 
-		ShoppingCart shoppingCartMeat = new ShoppingCart(5, 100, false, food);
-
-		ShoppingCart shoppingVegeterianAppleRed = new ShoppingCart(10, 50, true, food);
-
-		ShoppingCart shoppingVegeterianAppleGreen = new ShoppingCart(8, 60, true, food);
-
-		System.out.println("=========================================================================================");
-		System.out.println("Получить общую сумму товаров в корзине без скидки: " + (shoppingCartMeat.getFoodSummFromShoppingCartWithoutDiscount(5, 100) + (shoppingVegeterianAppleRed.getFoodSummFromShoppingCartWithoutDiscount(10, 50) + (shoppingVegeterianAppleGreen.getFoodSummFromShoppingCartWithoutDiscount(8, 60)))));
-
-		System.out.println("=========================================================================================");
-		System.out.println("Получить общую сумму товаров в корзине со скидкой 60%: " + (shoppingCartMeat.getFoodSummFromShoppingCartWithDiscount(5, 100) + (shoppingVegeterianAppleRed.getFoodSummFromShoppingCartWithDiscount(10, 50) + (shoppingVegeterianAppleGreen.getFoodSummFromShoppingCartWithDiscount(8, 60)))));
-
-		System.out.println("=========================================================================================");
-		System.out.println("Получить общую сумму всех вегетарианских продуктов в корзине без скидки: " + (shoppingVegeterianAppleRed.getVeganFoodSummFromShoppingCartWithoutDiscount((true), 10, 50) + (shoppingVegeterianAppleGreen.getVeganFoodSummFromShoppingCartWithoutDiscount((true), 8, 60))));
-		System.out.println("=========================================================================================");
+		System.out.println("Получить общую сумму товаров в корзине без скидки: " + shoppingCart.getFoodSummFromShoppingCartWithoutDiscount());
+		System.out.println("Получить общую сумму товаров в корзине со скидкой 60%: " + shoppingCart.getFoodSummFromShoppingCartWithDiscount());
+		System.out.println("Получить общую сумму всех вегетарианских продуктов в корзине без скидки: " + shoppingCart.getVeganFoodSummFromShoppingCartWithoutDiscount());
 	}
 }

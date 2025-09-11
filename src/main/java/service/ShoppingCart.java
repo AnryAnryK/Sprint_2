@@ -4,30 +4,55 @@ import model.Food;
 
 import static model.constants.Discount.DISCOUNT_FOR_APPLE_COLOR_RED;
 
-public class ShoppingCart extends Food {
-	public Food[] food;
+public class ShoppingCart {
+	private Food[] food;
 
-	public ShoppingCart(int amount, double price, boolean isVegetarian, Food[] food) {
-		super(amount, price, isVegetarian);
+	public ShoppingCart(Food[] food) {
 		this.food = food;
 	}
 
 
-	public double getFoodSummFromShoppingCartWithoutDiscount(int amount, double price) {
-		double summ = getAmount() * getPrice();
-		return summ;
+	public Double getFoodSummFromShoppingCartWithoutDiscount() {
+
+		double allPrice = 0.0;
+		for (Food foods : food) {
+			allPrice += foods.getAmount() * foods.getPrice();
+//			System.out.println("amount: " + foods.getAmount() + "  price: " + foods.getPrice() + "  allPrice: " + allPrice);
+		}
+		return allPrice;
 	}
 
 
-	public double getFoodSummFromShoppingCartWithDiscount(int amount, double price) {
-		Double summ = (getAmount() * getPrice()) * (DISCOUNT_FOR_APPLE_COLOR_RED / 100);
-		return summ;
+	public Double getFoodSummFromShoppingCartWithDiscount() {
+		double allPrice = 0.0;
+		for (Food foods : food) {
+			allPrice += (foods.getAmount() * foods.getPrice() - (foods.getAmount() * foods.getPrice()) * (DISCOUNT_FOR_APPLE_COLOR_RED / 100));
+//			System.out.println("amount: " + foods.getAmount() + "  price: " + foods.getPrice() + "  allPrice: " + allPrice);
+		}
+		return allPrice;
 	}
 
 
-	public double getVeganFoodSummFromShoppingCartWithoutDiscount(boolean isVegetarian, int amount, double price) {
-		this.isVegetarian();
-		Double summ = getAmount() * getPrice();
-		return summ;
+	public Double getVeganFoodSummFromShoppingCartWithoutDiscount() {
+
+		double allPrice = 0.0;
+		for (Food foods : food) {
+			if (foods.isVegetarian()) {
+				allPrice += foods.getAmount() * foods.getPrice();
+//				System.out.println("amount: " + foods.getAmount() + "  price: " + foods.getPrice() + "  allPrice: " + allPrice);
+			}
+		}
+		return allPrice;
+
 	}
+
+//	public double getDiscount(int amount, double price) {
+//		double allPrice = 0.0;
+//		for (Food food : food) {
+//			allPrice = (food.getAmount() * food.getPrice() - (food.getAmount() * food.getPrice()) * (DISCOUNT_FOR_APPLE_COLOR_RED / 100));
+//		}
+//		return (double) allPrice;
+//	}
+
 }
+
