@@ -40,7 +40,7 @@ public abstract class Food implements Discountable {
 
 	@Override
 	public Double getDiscount() {
-		return (double) 0.0;
+		return 0.0;
 	}
 }
 
